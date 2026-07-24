@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Құрандағы «Ғайып» аяттары — Ғайып Ерен Қырық Шілтен</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Noto Sans', sans-serif;
+            background: #0a0e17;
+            color: #e0e0e0;
+            min-height: 100vh;
+            line-height: 1.7;
+        }
+        .header {
+            background: linear-gradient(135deg, #0d1a0d 0%, #1a0d0d 50%, #0d0d1a 100%);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 2px solid #c9a84c33;
+            position: relative;
+        }
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(ellipse at center, #c9a84c08 0%, transparent 70%);
+        }
+        .header h1 {
+            font-size: 2rem;
+            color: #c9a84c;
+            margin-bottom: 8px;
+            position: relative;
+            font-weight: 700;
+        }
+        .header p {
+            color: #9a8a6a;
+            font-size: 0.95rem;
+            position: relative;
+        }
+        .nav-bar {
+            background: #0f1420;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            border-bottom: 1px solid #1a2030;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-bar a {
+            color: #9a8a6a;
+            text-decoration: none;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+        .nav-bar a:hover, .nav-bar a.active {
+            color: #c9a84c;
+            border-color: #c9a84c44;
+            background: #c9a84c0a;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        .info-banner {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border: 1px solid #c9a84c22;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .info-banner .icon { font-size: 1.5rem; margin-bottom: 8px; }
+        .info-banner h3 { color: #c9a84c; margin-bottom: 6px; font-size: 1.1rem; }
+        .info-banner p { color: #8a8a9a; font-size: 0.85rem; }
+        .verse-card {
+            background: #111827;
+            border: 1px solid #1e2a3a;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        .verse-card:hover { border-color: #c9a84c33; }
+        .verse-header {
+            padding: 16px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background 0.3s;
+        }
+        .verse-header:hover { background: #1a2030; }
+        .verse-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #c9a84c, #a07830);
+            color: #0a0e17;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            margin-right: 12px;
+        }
+        .verse-title {
+            flex: 1;
+            font-size: 0.95rem;
+            color: #d4c8a0;
+            font-weight: 500;
+        }
+        .verse-toggle {
+            color: #c9a84c;
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+            flex-shrink: 0;
+            margin-left: 12px;
+        }
+        .verse-card.open .verse-toggle { transform: rotate(45deg); }
+        .verse-body {
+            display: none;
+        }
+        .verse-card.open .verse-body {
+            display: block;
+        }
+        .verse-content {
+            padding: 0 20px 20px 20px;
+            border-top: 1px solid #1e2a3a;
+        }
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.6rem;
+            color: #e8d8b0;
+            text-align: right;
+            direction: rtl;
+            line-height: 2.2;
+            margin: 16px 0 12px 0;
+            padding: 16px;
+            background: #0a0e17;
+            border-radius: 8px;
+            border-right: 3px solid #c9a84c;
+        }
+        .translation-text {
+            color: #c0c0c0;
+            font-size: 1rem;
+            margin-bottom: 12px;
+            padding: 12px 16px;
+            background: #0d1520;
+            border-radius: 8px;
+            border-left: 3px solid #4a7a4a;
+        }
+        .explanation-text {
+            color: #8a8a9a;
+            font-size: 0.9rem;
+            font-style: italic;
+            margin-bottom: 12px;
+            padding: 10px 16px;
+        }
+        .source-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #4a9ad4;
+            text-decoration: none;
+            font-size: 0.85rem;
+            padding: 8px 16px;
+            border: 1px solid #4a9a44;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+        .source-link:hover {
+            background: #4a9a44;
+            color: #fff;
+        }
+        .source-no-url {
+            color: #6a6a7a;
+            font-size: 0.85rem;
+            padding: 8px 16px;
+            font-style: italic;
+        }
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #c9a84c33, transparent);
+            margin: 30px 0;
+        }
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #5a5a6a;
+            font-size: 0.8rem;
+            border-top: 1px solid #1a2030;
+        }
+        .footer a { color: #c9a84c; text-decoration: none; }
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 1.8rem;
+            color: #c9a84c;
+            font-weight: 700;
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            color: #6a6a7a;
+        }
+        .search-box {
+            width: 100%;
+            padding: 12px 16px;
+            background: #111827;
+            border: 1px solid #1e2a3a;
+            border-radius: 8px;
+            color: #e0e0e0;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .search-box:focus { border-color: #c9a84c44; }
+        .search-box::placeholder { color: #4a4a5a; }
+        @media (max-width: 600px) {
+            .header h1 { font-size: 1.5rem; }
+            .arabic-text { font-size: 1.3rem; }
+            .stats { gap: 16px; }
+            .stat-number { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Құрандағы «Ғайып» аяттары</h1>
+        <p>Ғайып Ерен Қырық Шілтен туралы Құран Кәрімнің нақты дәлелдері</p>
+    </div>
+
+    <nav class="nav-bar">
+        <a href="index.html">Басты бет</a>
+        <a href="quran.html" class="active">Құран аяттары</a>
+    </nav>
+
+    <div class="container">
+        <div class="info-banner">
+            <div class="icon">📖</div>
+            <h3>49 аят — «Ғайып» сөзі Құранда</h3>
+            <p>Құран Кәрімде «ғайып» (الْغَيْب) сөзі 49 жерде айтылған. Төменде тек нақты аяттар берілген.</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">49</div>
+                <div class="stat-label">аят</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">30+</div>
+                <div class="stat-label">сүре</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">нақты дереккөз</div>
+            </div>
+        </div>
+
+        <input type="text" class="search-box" id="searchBox" placeholder="Аят іздеу... (сүре, аят нөмірі, мәтін бойынша)">
+
+        <div id="versesContainer"></div>
+
+        <div class="footer">
+            <p>Барлық аяттар <a href="https://quran.com" target="_blank" rel="noopener noreferrer">Quran.com</a> дереккөзі бойынша</p>
+            <p style="margin-top:8px;">Ғайып Ерен Қырық Шілтен — Қазақстан</p>
+        </div>
+    </div>
+
+    <script>
+const QURAN_VERSES = [
+    {
+        id: 1,
+        surah: "Бақара сүресі",
+        ayah: "2:3",
+        arabic: "الَّذِينَ يُؤْمِنُونَ بِالْغَيْبِ وَيُقِيمُونَ الصَّلَاةَ",
+        translation: "Ғайыпқа иман келтіреді және намазды толық орындайды.",
+        explanation: "Бұл аятта мүминдердің басты қасиеттері айтылады — ғайыпқа иман және намазды орындау.",
+        source: "https://quran.com/2/3"
+    },
+    {
+        id: 2,
+        surah: "Бақара сүресі",
+        ayah: "2:33",
+        arabic: "إِنِّي أَعْلَمُ غَيْبَ السَّمَاوَاتِ وَالْأَرْضِ",
+        translation: "Расында, Мен көктер мен жердің ғайыбын білемін.",
+        explanation: "Алла Тағала өзінің ғайыпты білетіндігін білдіреді.",
+        source: "https://quran.com/2/33"
+    },
+    {
+        id: 3,
+        surah: "Әли Имран сүресі",
+        ayah: "3:44",
+        arabic: "ذَٰلِكَ مِنْ أَنْبَاءِ الْغَيْبِ نُوحِيهِ إِلَيْكَ",
+        translation: "Бұл — Біз саған уахи етіп отырған ғайып хабарларынан.",
+        explanation: "Пайғамбарға (с.ғ.с.) уахи арқылы ғайып хабарлары жеткізіледі.",
+        source: "https://quran.com/3/44"
+    },
+    {
+        id: 4,
+        surah: "Әли Имран сүресі",
+        ayah: "3:179",
+        arabic: "وَمَا كَانَ اللَّهُ لِيُطْلِعَكُمْ عَلَى الْغَيْبِ",
+        translation: "Алла сендерді ғайыппен таныстыратын емес.",
+        explanation: "Ғайыпты білу — Алланың құзырында, Ол қалағандарына ғана білдіреді.",
+        source: "https://quran.com/3/179"
+    },
+    {
+        id: 5,
+        surah: "Ниса сүресі",
+        ayah: "4:34",
+        arabic: "فَالصَّالِحَاتُ قَانِتَاتٌ حَافِظَاتٌ لِلْغَيْبِ بِمَا حَفِظَ اللَّهُ",
+        translation: "Ізгі әйелдер бойсұнушы әрі Алла қорғаған ғайыпты (жұбайының абыройын, мал-мүлкін) қорғаушылар.",
+        explanation: "Бұл аятта ізгі әйелдердің жұбайының ар-намысын қорғауы туралы айтылады.",
+        source: "https://quran.com/4/34"
+    },
+    {
+        id: 6,
+        surah: "Мәида сүресі",
+        ayah: "5:94",
+        arabic: "لِيَعْلَمَ اللَّهُ مَنْ يَخَافُهُ بِالْغَيْبِ",
+        translation: "Алла Өзінен ғайыпта қорқатындарды білуі үшін.",
+        explanation: "Ғайыпта Алладан қорқу — нағыз тақуалықтың белгісі.",
+        source: "https://quran.com/5/94"
+    },
+    {
+        id: 7,
+        surah: "Әнғам сүресі",
+        ayah: "6:50",
+        arabic: "قُلْ لَا أَقُولُ لَكُمْ عِنْدِي خَزَائِنُ اللَّهِ وَلَا أَعْلَمُ الْغَيْبَ",
+        translation: "Айт: «Мен сендерге: «Менде Алланың қазыналары бар» демеймін және ғайыпты білмеймін».",
+        explanation: "Пайғамбар (с.ғ.с.) өзінің ғайыпты білмейтіндігін ашық айтады.",
+        source: "https://quran.com/6/50"
+    },
+    {
+        id: 8,
+        surah: "Әнғам сүресі",
+        ayah: "6:59",
+        arabic: "وَعِنْدَهُ مَفَاتِحُ الْغَيْبِ لَا يَعْلَمُهَا إِلَّا هُوَ",
+        translation: "Ғайыптың кілттері Оның қасында. Оларды Одан басқа ешкім білмейді.",
+        explanation: "Ғайыптың барлық кілттері тек Алланың қолында.",
+        source: "https://quran.com/6/59"
+    },
+    {
+        id: 9,
+        surah: "Әнғам сүресі",
+        ayah: "6:73",
+        arabic: "عَالِمُ الْغَيْبِ وَالشَّهَادَةِ وَهُوَ الْحَكِيمُ الْخَبِيرُ",
+        translation: "Ол — ғайыпты да, көрінгенді де Білуші. Ол — Дана, бәрінен Хабардар.",
+        explanation: "Алланың аттарының бірі — «Алымул ғайб» (ғайыпты Білуші).",
+        source: "https://quran.com/6/73"
+    },
+    {
+        id: 10,
+        surah: "Ағраф сүресі",
+        ayah: "7:188",
+        arabic: "وَلَوْ كُنْتُ أَعْلَمُ الْغَيْبَ لَاسْتَكْثَرْتُ مِنَ الْخَيْرِ",
+        translation: "Егер мен ғайыпты білсем, жақсылықты көп жинаған болар едім.",
+        explanation: "Пайғамбар (с.ғ.с.) өзінің адами қасиетін мойындайды.",
+        source: "https://quran.com/7/188"
+    },
+    {
+        id: 11,
+        surah: "Тәубе сүресі",
+        ayah: "9:94",
+        arabic: "ثُمَّ تُرَدُّونَ إِلَىٰ عَالِمِ الْغَيْبِ وَالشَّهَادَةِ",
+        translation: "Содан кейін ғайыпты да, көрінгенді де Білушіге қайтарыласыңдар.",
+        explanation: "Барлық жан Алланың алдына келеді — Ол ғайыпты да, ашықты да біледі.",
+        source: "https://quran.com/9/94"
+    },
+    {
+        id: 12,
+        surah: "Тәубе сүресі",
+        ayah: "9:105",
+        arabic: "وَسَتُرَدُّونَ إِلَىٰ عَالِمِ الْغَيْبِ وَالشَّهَادَةِ",
+        translation: "Сендер ғайыпты да, көрінгенді де Білушіге қайтарыласыңдар.",
+        explanation: "Өлімнен кейін барлық жан Алланың алдына келеді.",
+        source: "https://quran.com/9/105"
+    },
+    {
+        id: 13,
+        surah: "Юнус сүресі",
+        ayah: "10:20",
+        arabic: "فَقُلْ إِنَّمَا الْغَيْبُ لِلَّهِ",
+        translation: "Айт: «Расында, ғайып — тек Аллаға тән».",
+        explanation: "Ғайыптың иесі — тек Алла Тағала.",
+        source: "https://quran.com/10/20"
+    },
+    {
+        id: 14,
+        surah: "Һуд сүресі",
+        ayah: "11:31",
+        arabic: "وَلَا أَقُولُ لَكُمْ عِنْدِي خَزَائِنُ اللَّهِ وَلَا أَعْلَمُ الْغَيْبَ",
+        translation: "Мен сендерге: «Менде Алланың қазыналары бар» демеймін әрі ғайыпты білмеймін.",
+        explanation: "Пайғамбар Нұх (ғ.с.) өз халқына ғайыпты білмейтіндігін айтады.",
+        source: "https://quran.com/11/31"
+    },
+    {
+        id: 15,
+        surah: "Һуд сүресі",
+        ayah: "11:49",
+        arabic: "تِلْكَ مِنْ أَنْبَاءِ الْغَيْبِ نُوحِيهَا إِلَيْكَ",
+        translation: "Бұл — Біз саған уахи етіп отырған ғайып хабарларынан.",
+        explanation: "Нұх (ғ.с.) пен оның ұрпақтары туралы ғайып хабарлары.",
+        source: "https://quran.com/11/49"
+    },
+    {
+        id: 16,
+        surah: "Һуд сүресі",
+        ayah: "11:123",
+        arabic: "وَلِلَّهِ غَيْبُ السَّمَاوَاتِ وَالْأَرْضِ",
+        translation: "Көктер мен жердің ғайыбы — Аллаға тән.",
+        explanation: "Алла Тағаланың барлық ғайыптың иесі екендігі.",
+        source: "https://quran.com/11/123"
+    },
+    {
+        id: 17,
+        surah: "Юсуф сүресі",
+        ayah: "12:52",
+        arabic: "ذَٰلِكَ لِيَعْلَمَ أَنِّي لَمْ أَخُنْهُ بِالْغَيْبِ",
+        translation: "Бұл — оның менің оған ғайыпта (жасырын түрде) қиянат жасамағанымды білуі үшін.",
+        explanation: "Юсуф (ғ.с.) әділдігін дәлелдеп тұр.",
+        source: "https://quran.com/12/52"
+    },
+    {
+        id: 18,
+        surah: "Юсуф сүресі",
+        ayah: "12:81",
+        arabic: "وَمَا كُنَّا لِلْغَيْبِ حَافِظِينَ",
+        translation: "Біз ғайыпты білуші емес едік.",
+        explanation: "Юсуф (ғ.с.) бауырларының ғайыпты білмейтіндігі туралы.",
+        source: "https://quran.com/12/81"
+    },
+    {
+        id: 19,
+        surah: "Юсуф сүресі",
+        ayah: "12:102",
+        arabic: "ذَٰلِكَ مِنْ أَنْبَاءِ الْغَيْبِ نُوحِيهِ إِلَيْكَ",
+        translation: "Бұл — Біз саған уахи етіп отырған ғайып хабарларынан.",
+        explanation: "Юсуф (ғ.с.) туралы ғайып хабарларының аяқталуы.",
+        source: "https://quran.com/12/102"
+    },
+    {
+        id: 20,
+        surah: "Рағд сүресі",
+        ayah: "13:9",
+        arabic: "عَالِمُ الْغَيْبِ وَالشَّهَادَةِ الْكَبِيرُ الْمُتَعَالِ",
+        translation: "Ол — ғайыпты да, көрінгенді де Білуші, Ұлы әрі аса Жоғары.",
+        explanation: "Алланың «Әлимул-ғайб» есімінің тағы бір аяттағы көрінісі.",
+        source: "https://quran.com/13/9"
+    },
+    {
+        id: 21,
+        surah: "Нахл сүресі",
+        ayah: "16:77",
+        arabic: "وَلِلَّهِ غَيْبُ السَّمَاوَاتِ وَالْأَرْضِ",
+        translation: "Көктер мен жердің ғайыбы — Аллаға тән.",
+        explanation: "Алланың ғайыпқа толық билігі туралы.",
+        source: "https://quran.com/16/77"
+    },
+    {
+        id: 22,
+        surah: "Кәһф сүресі",
+        ayah: "18:22",
+        arabic: "رَجْمًا بِالْغَيْبِ",
+        translation: "Ғайып туралы болжаммен (жорамал жасап).",
+        explanation: "Кәһф үңгіріндегі жастар туралы ғайыпқа болжам жасаудан сақтандыру.",
+        source: "https://quran.com/18/22"
+    },
+    {
+        id: 23,
+        surah: "Кәһф сүресі",
+        ayah: "18:26",
+        arabic: "لَهُ غَيْبُ السَّمَاوَاتِ وَالْأَرْضِ",
+        translation: "Көктер мен жердің ғайыбы Оған тән.",
+        explanation: "Кәһф үңгіріндегі жастардың оқиғасы — Алланың ғайыпқа толық билігі.",
+        source: "https://quran.com/18/26"
+    },
+    {
+        id: 24,
+        surah: "Мәриям сүресі",
+        ayah: "19:61",
+        arabic: "جَنَّاتِ عَدْنٍ الَّتِي وَعَدَ الرَّحْمَٰنُ عِبَادَهُ بِالْغَيْبِ",
+        translation: "Рахман құлдарына ғайыпта уәде еткен Ғадын жәннаттары.",
+        explanation: "Жәннат туралы Алланың уәделері — ғайыптан берілген хабар.",
+        source: "https://quran.com/19/61"
+    },
+    {
+        id: 25,
+        surah: "Мәриям сүресі",
+        ayah: "19:78",
+        arabic: "أَطَّلَعَ الْغَيْبَ",
+        translation: "Ол ғайыпты білді ме?",
+        explanation: "Кәпірлердің Алладан басқа ғайыпты білу мүмкіндігі туралы сұрақ.",
+        source: "https://quran.com/19/78"
+    },
+    {
+        id: 26,
+        surah: "Әнбия сүресі",
+        ayah: "21:49",
+        arabic: "الَّذِينَ يَخْشَوْنَ رَبَّهُمْ بِالْغَيْبِ",
+        translation: "Олар Раббыларынан ғайыпта қорқады.",
+        explanation: "Тақуалықтың ғайыпта да Алладан қорқуды білдіреді.",
+        source: "https://quran.com/21/49"
+    },
+    {
+        id: 27,
+        surah: "Мүминун сүресі",
+        ayah: "23:92",
+        arabic: "عَالِمِ الْغَيْبِ وَالشَّهَادَةِ",
+        translation: "Ол — ғайыпты да, көрінгенді де Білуші.",
+        explanation: "Алланың барлықты білетіндігі тағы бір аятта қайталанады.",
+        source: "https://quran.com/23/92"
+    },
+    {
+        id: 28,
+        surah: "Нәмл сүресі",
+        ayah: "27:65",
+        arabic: "لَا يَعْلَمُ مَنْ فِي السَّمَاوَاتِ وَالْأَرْضِ الْغَيْبَ إِلَّا اللَّهُ",
+        translation: "Көктер мен жердегілердің ешқайсысы ғайыпты білмейді, тек Алла ғана біледі.",
+        explanation: "Ғайыпты білу — Алланың ерекше сипаты.",
+        source: "https://quran.com/27/65"
+    },
+    {
+        id: 29,
+        surah: "Сәжде сүресі",
+        ayah: "32:6",
+        arabic: "ذَٰلِكَ عَالِمُ الْغَيْبِ وَالشَّهَادَةِ",
+        translation: "Міне, сол — ғайыпты да, көрінгенді де Білуші.",
+        explanation: "Алланың ең кӛркем аттарының бірі — ғайыпты да, ашықты да білуші.",
+        source: "https://quran.com/32/6"
+    },
+    {
+        id: 30,
+        surah: "Саба сүресі",
+        ayah: "34:3",
+        arabic: "عَالِمِ الْغَيْبِ",
+        translation: "Ғайыпты Білуші.",
+        explanation: "Сүләйман (ғ.с.) үшін жазылған бұл аятта Алланың ғайыпты білуі айтылады.",
+        source: "https://quran.com/34/3"
+    },
+    {
+        id: 31,
+        surah: "Саба сүресі",
+        ayah: "34:14",
+        arabic: "أَنْ لَوْ كَانُوا يَعْلَمُونَ الْغَيْبَ",
+        translation: "Егер олар ғайыпты білген болса...",
+        explanation: "Сүләйман (ғ.с.) қайтыс болғанда жындардың хабарсыз қалуы туралы.",
+        source: "https://quran.com/34/14"
+    },
+    {
+        id: 32,
+        surah: "Саба сүресі",
+        ayah: "34:53",
+        arabic: "وَيَقْذِفُونَ بِالْغَيْبِ مِنْ مَكَانٍ بَعِيدٍ",
+        translation: "Олар ғайып туралы алыстан болжам айтады.",
+        explanation: "Кәпірлердің ғайыпқа болжам жасауының нәтижесіз екендігі.",
+        source: "https://quran.com/34/53"
+    },
+    {
+        id: 33,
+        surah: "Фатыр сүресі",
+        ayah: "35:18",
+        arabic: "إِنَّمَا تُنْذِرُ الَّذِينَ يَخْشَوْنَ رَبَّهُمْ بِالْغَيْبِ",
+        translation: "Сен тек Раббысынан ғайыпта қорқатындарды ескертесің.",
+        explanation: "Пайғамбар (с.ғ.с.) тақуалықты түсінбейтіндерге ескерткенімен пайда жоқ.",
+        source: "https://quran.com/35/18"
+    },
+    {
+        id: 34,
+        surah: "Фатыр сүресі",
+        ayah: "35:38",
+        arabic: "إِنَّ اللَّهَ عَالِمُ غَيْبِ السَّمَاوَاتِ وَالْأَرْضِ",
+        translation: "Расында, Алла көктер мен жердің ғайыбын Білуші.",
+        explanation: "Алланың ғайыпқа толық билігі тағы бір рет бекітіледі.",
+        source: "https://quran.com/35/38"
+    },
+    {
+        id: 35,
+        surah: "Ясин сүресі",
+        ayah: "36:11",
+        arabic: "وَخَشِيَ الرَّحْمَٰنَ بِالْغَيْبِ",
+        translation: "Рахманнан ғайыпта қорыққан адамды ғана ескертесің.",
+        explanation: "Тақуалы — ғайыпта Алладан қорқатындар.",
+        source: "https://quran.com/36/11"
+    },
+    {
+        id: 36,
+        surah: "Зүмәр сүресі",
+        ayah: "39:46",
+        arabic: "عَالِمَ الْغَيْبِ وَالشَّهَادَةِ",
+        translation: "Ғайыпты да, көрінгенді де Білуші.",
+        explanation: "Дұғада Алланы «Алымул-ғайб» деп атап жүгіну.",
+        source: "https://quran.com/39/46"
+    },
+    {
+        id: 37,
+        surah: "Хужурат сүресі",
+        ayah: "49:18",
+        arabic: "إِنَّ اللَّهَ يَعْلَمُ غَيْبَ السَّمَاوَاتِ وَالْأَرْضِ",
+        translation: "Расында, Алла көктер мен жердің ғайыбын біледі.",
+        explanation: "Иман келтіргендердің шынайылығын Алла ғайыптан да біледі.",
+        source: "https://quran.com/49/18"
+    },
+    {
+        id: 38,
+        surah: "Қаф сүресі",
+        ayah: "50:33",
+        arabic: "مَنْ خَشِيَ الرَّحْمَٰنَ بِالْغَيْبِ",
+        translation: "Рахманнан ғайыпта қорыққан адам.",
+        explanation: "Рахманның құзырына келетіндер — ғайыпта қорыққандар.",
+        source: "https://quran.com/50/33"
+    },
+    {
+        id: 39,
+        surah: "Тур сүресі",
+        ayah: "52:41",
+        arabic: "أَمْ عِنْدَهُمُ الْغَيْبُ فَهُمْ يَكْتُبُونَ",
+        translation: "Әлде оларда ғайып бар да, соны жазып отыр ма?",
+        explanation: "Кәпірлердің ғайыпты білмейтіндіктері туралы сарказм.",
+        source: "https://quran.com/52/41"
+    },
+    {
+        id: 40,
+        surah: "Нәжм сүресі",
+        ayah: "53:35",
+        arabic: "أَعِنْدَهُ عِلْمُ الْغَيْبِ فَهُوَ يَرَىٰ",
+        translation: "Оның қасында ғайыптың білімі бар ма, сондықтан ол көре ме?",
+        explanation: "Пайғамбар (с.ғ.с.) туралы жала жапқандарға жауап.",
+        source: "https://quran.com/53/35"
+    },
+    {
+        id: 41,
+        surah: "Хадид сүресі",
+        ayah: "57:25",
+        arabic: "وَلِيَعْلَمَ اللَّهُ مَنْ يَنْصُرُهُ وَرُسُلَهُ بِالْغَيْبِ",
+        translation: "Алла Өзінің және елшілерінің көмегіне ғайыпта кім шығатынын білуі үшін.",
+        explanation: "Пайғамбарларға жәрдем берушілердің ғайыпта да сыналуы.",
+        source: "https://quran.com/57/25"
+    },
+    {
+        id: 42,
+        surah: "Хашр сүресі",
+        ayah: "59:22",
+        arabic: "عَالِمُ الْغَيْبِ وَالشَّهَادَةِ",
+        translation: "Ол — ғайыпты да, көрінгенді де Білуші.",
+        explanation: "Алланың 99 атының тізіміндегі «Әлимул-ғайб».",
+        source: "https://quran.com/59/22"
+    },
+    {
+        id: 43,
+        surah: "Жұма сүресі",
+        ayah: "62:8",
+        arabic: "ثُمَّ تُرَدُّونَ إِلَىٰ عَالِمِ الْغَيْبِ وَالشَّهَادَةِ",
+        translation: "Содан кейін ғайыпты да, көрінгенді де Білушіге қайтарыласыңдар.",
+        explanation: "Ақирет күнінде барлық жан Алланың алдына келеді.",
+        source: "https://quran.com/62/8"
+    },
+    {
+        id: 44,
+        surah: "Тағабун сүресі",
+        ayah: "64:18",
+        arabic: "عَالِمُ الْغَيْبِ وَالشَّهَادَةِ",
+        translation: "Ол — ғайыпты да, көрінгенді де Білуші.",
+        explanation: "Иман келтіргендерге Алланың сыйы туралы аят.",
+        source: "https://quran.com/64/18"
+    },
+    {
+        id: 45,
+        surah: "Мүлік сүресі",
+        ayah: "67:12",
+        arabic: "إِنَّ الَّذِينَ يَخْشَوْنَ رَبَّهُمْ بِالْغَيْبِ",
+        translation: "Расында, Раббысынан ғайыпта қорқатындарға кешірім және ұлы сый бар.",
+        explanation: "Ғайыпта Алладан қорқатындардың сыйы — кешірім және ұлы мәртебе.",
+        source: "https://quran.com/67/12"
+    },
+    {
+        id: 46,
+        surah: "Қалам сүресі",
+        ayah: "68:47",
+        arabic: "أَمْ عِنْدَهُمُ الْغَيْبُ فَهُمْ يَكْتُبُونَ",
+        translation: "Әлде оларда ғайып бар да, соны жазып отыр ма?",
+        explanation: "Пайғамбарға (с.ғ.с.) жала жапқандардың надандығы.",
+        source: "https://quran.com/68/47"
+    },
+    {
+        id: 47,
+        surah: "Жын сүресі",
+        ayah: "72:26",
+        arabic: "عَالِمُ الْغَيْبِ فَلَا يُظْهِرُ عَلَىٰ غَيْبِهِ أَحَدًا",
+        translation: "Ол — ғайыпты Білуші. Өз ғайыбын ешкімге ашпайды.",
+        explanation: "Алланың ғайыпты өз қалауымен ғана білдіретіндігі.",
+        source: "https://quran.com/72/26"
+    },
+    {
+        id: 48,
+        surah: "Жын сүресі",
+        ayah: "72:27",
+        arabic: "إِلَّا مَنْ ارْتَضَىٰ مِنْ رَسُولٍ فَإِنَّهُ يَسْلُكُ مِنْ بَيْنِ يَدَيْهِ وَمِنْ خَلْفِهِ رَصَدًا",
+        translation: "Өзінің ғайыбына ешкімді хабардар етпейді — тек Өзі разы болған елшілерден басқа.",
+        explanation: "Алла Өзінің ғайыбын тек таңдап алған пайғамбарларына білдіреді.",
+        source: "https://quran.com/72/27"
+    },
+    {
+        id: 49,
+        surah: "Тәкуир сүресі",
+        ayah: "81:24",
+        arabic: "وَمَا هُوَ عَلَى الْغَيْبِ بِضَنِينٍ",
+        translation: "Ол ғайып туралы (уахиды жеткізуде) сараң емес.",
+        explanation: "Пайғамбардың (с.ғ.с.) ғайыпты жасырмайтынына куәлік.",
+        source: "https://quran.com/81/24"
+    }
+];
+
+// Render verses
+function renderVerses(verses) {
+    var container = document.getElementById('versesContainer');
+    container.innerHTML = '';
+
+    if (verses.length === 0) {
+        container.innerHTML = '<p style="text-align:center;color:#6a6a7a;padding:40px;">Аят табылмады</p>';
+        return;
+    }
+
+    for (var i = 0; i < verses.length; i++) {
+        var verse = verses[i];
+        var card = document.createElement('div');
+        card.className = 'verse-card';
+
+        var sourceHTML = '';
+        if (verse.source && verse.source.trim() !== '') {
+            sourceHTML = '<a href="' + verse.source + '" target="_blank" rel="noopener noreferrer" class="source-link">🔗 Дереккөзді ашу</a>';
+        } else {
+            sourceHTML = '<span class="source-no-url">⚠️ Нақты URL дереккөзі әлі енгізілмеген</span>';
+        }
+
+        var html = '';
+        html += '<div class="verse-header">';
+        html += '<span class="verse-number">' + verse.id + '</span>';
+        html += '<span class="verse-title">' + verse.surah + ', ' + verse.ayah + '</span>';
+        html += '<span class="verse-toggle">+</span>';
+        html += '</div>';
+        html += '<div class="verse-body">';
+        html += '<div class="verse-content">';
+        html += '<div class="arabic-text">' + verse.arabic + '</div>';
+        html += '<div class="translation-text">' + verse.translation + '</div>';
+        html += '<div class="explanation-text">' + verse.explanation + '</div>';
+        html += sourceHTML;
+        html += '</div></div>';
+
+        card.innerHTML = html;
+
+        // Attach click handler directly to header
+        (function(c) {
+            var hdr = c.querySelector('.verse-header');
+            if (hdr) {
+                hdr.onclick = function() {
+                    var isOpen = c.classList.contains('open');
+                    // Close all
+                    var allCards = document.querySelectorAll('.verse-card');
+                    for (var j = 0; j < allCards.length; j++) {
+                        allCards[j].classList.remove('open');
+                    }
+                    // Toggle
+                    if (!isOpen) {
+                        c.classList.add('open');
+                    }
+                };
+            }
+        })(card);
+
+        container.appendChild(card);
+    }
+}
+
+// Search functionality
+document.getElementById('searchBox').oninput = function() {
+    var query = this.value.toLowerCase().trim();
+    if (!query) {
+        renderVerses(QURAN_VERSES);
+        return;
+    }
+    var filtered = [];
+    for (var i = 0; i < QURAN_VERSES.length; i++) {
+        var v = QURAN_VERSES[i];
+        if (v.surah.toLowerCase().indexOf(query) !== -1 ||
+            v.ayah.toLowerCase().indexOf(query) !== -1 ||
+            v.translation.toLowerCase().indexOf(query) !== -1 ||
+            v.arabic.indexOf(query) !== -1 ||
+            v.explanation.toLowerCase().indexOf(query) !== -1) {
+            filtered.push(v);
+        }
+    }
+    renderVerses(filtered);
+};
+
+// Initial render
+renderVerses(QURAN_VERSES);
+    </script>
+</body>
+</html>
